@@ -40,7 +40,7 @@ async function signInWithGoogle() {
         const { data, error } = await supabaseAuth.auth.signInWithOAuth({
             provider: 'google',
             options: {
-                redirectTo: window.location.href,
+                redirectTo: 'https://freezyiii.github.io/FreezyGames/auth.html',
                 queryParams: {
                     access_type: 'offline',
                     prompt: 'consent',
