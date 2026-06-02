@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreezyGames - Aide</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <style id="auth-btn-style"></style>
+    <script>
+        // Hide auth button immediately if user is logged in to prevent navbar flash
+        (function() {
+            if (localStorage.getItem('user')) {
+                document.getElementById('auth-btn-style').textContent = '.auth-btn { display: none !important; }';
+            }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Night Sky Background -->
+    <div class="night-sky">
+        <div class="stars"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <span class="logo-text">✨ FreezyGames</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">🌙 Accueil</a></li>
+                    <li><a href="games.html" class="nav-link">🎮 Jeux</a></li>
+                    <li><a href="aide.html" class="nav-link active">❓ Aide</a></li>
+                    <li><a href="support.html" class="nav-link">📞 Support</a></li>
+                    <li><a href="auth.html" class="nav-link auth-btn">🔐 Connexion</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="help-section" style="padding: 120px 0 80px;">
+        <div class="container">
+            <div class="help-layout" style="display: flex; gap: 40px; align-items: flex-start;">
+                <!-- Sidebar Navigation -->
+                <aside class="help-sidebar" style="width: 300px; flex-shrink: 0; position: sticky; top: 100px;">
+                    <nav class="sidebar-nav" style="background: rgba(25, 25, 45, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 16px; padding: 24px; border: 1px solid var(--glass-border); box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1);">
+                        <h3 style="color: var(--text-light); font-size: 1.3rem; margin-bottom: 24px; font-weight: 700; display: flex; align-items: center; gap: 10px;">
+                            <span>📚</span>
+                            <span>Centre d'aide</span>
+                        </h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 12px;">
+                                <a href="#" class="sidebar-link active" data-section="logiciels" style="display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px; color: var(--text-light); text-decoration: none; transition: all 0.3s ease; background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(236, 72, 153, 0.15) 100%); border: 1px solid rgba(99, 102, 241, 0.4); font-weight: 600; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);">
+                                    <span style="font-size: 1.2rem;">📦</span>
+                                    <span>Logiciels Recommandés</span>
+                                </a>
+                            </li>
+                            <li style="margin-bottom: 12px;">
+                                <a href="#" class="sidebar-link" data-section="erreurs" style="display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px; color: var(--text-muted); text-decoration: none; transition: all 0.3s ease; border: 1px solid transparent; font-weight: 500;">
+                                    <span style="font-size: 1.2rem;">⚠️</span>
+                                    <span>Messages d'Erreur</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="help-content-area" style="flex: 1; min-width: 0;">
+                    <!-- Logiciels Section -->
+                    <div id="section-logiciels" class="help-section-content" style="display: block; animation: fadeInUp 0.5s ease;">
+                        <div style="margin-bottom: 40px;">
+                            <h2 class="section-title">Logiciels <span class="gradient-text">Recommandés</span></h2>
+                        </div>
+                        
+                        <div class="software-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                            <div class="help-card" style="background: rgba(25, 25, 45, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 16px; padding: 32px; text-align: center; border: 1px solid var(--glass-border); box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1); transition: all 0.3s ease;">
+                                <div style="width: 100px; height: 100px; margin: 0 auto 24px; background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(236, 72, 153, 0.1) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; padding: 15px;">
+                                    <img src="https://i.postimg.cc/Fsm8898x/62cdbfe1e106734e1ce200a3.png" alt="WinRAR" style="width: 100%; height: 100%; object-fit: contain;">
+                                </div>
+                                <h3 class="help-card-title" style="margin-bottom: 16px; font-size: 1.4rem; font-weight: 700; color: var(--text-light);">WinRAR</h3>
+                                <p class="help-card-text" style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; margin-bottom: 24px;">
+                                    WinRAR est indispensable pour extraire les fichiers compressés (.rar, .zip) des jeux. 
+                                    La plupart des jeux sont téléchargés sous forme d'archives compressées, 
+                                    et WinRAR vous permet de les décompresser facilement pour installer le jeu.
+                                </p>
+                                <a href="https://www.win-rar.com/predownload.html?&L=10" target="_blank" class="btn btn-primary" style="padding: 14px 28px; display: inline-block;">Télécharger WinRAR</a>
+                            </div>
+
+                            <div class="help-card" style="background: rgba(25, 25, 45, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 16px; padding: 32px; text-align: center; border: 1px solid var(--glass-border); box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1); transition: all 0.3s ease;">
+                                <div style="width: 100px; height: 100px; margin: 0 auto 24px; background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(236, 72, 153, 0.1) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; padding: 15px;">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/New_qBittorrent_Logo.svg/960px-New_qBittorrent_Logo.svg.png" alt="qBittorrent" style="width: 100%; height: 100%; object-fit: contain;">
+                                </div>
+                                <h3 class="help-card-title" style="margin-bottom: 16px; font-size: 1.4rem; font-weight: 700; color: var(--text-light);">qBittorrent</h3>
+                                <p class="help-card-text" style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; margin-bottom: 24px;">
+                                    qBittorrent est un client torrent nécessaire pour télécharger 
+                                    les jeux via liens torrent. Il offre des vitesses de téléchargement optimales 
+                                    et une interface simple pour gérer vos téléchargements en toute sécurité.
+                                </p>
+                                <a href="https://www.qbittorrent.org/download" target="_blank" class="btn btn-primary" style="padding: 14px 28px; display: inline-block;">Télécharger qBittorrent</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Erreurs Section -->
+                    <div id="section-erreurs" class="help-section-content" style="display: none; animation: fadeInUp 0.5s ease;">
+                        <div style="margin-bottom: 40px;">
+                            <h2 class="section-title">Messages <span class="gradient-text">d'Erreur</span></h2>
+                        </div>
+                        
+                        <div class="software-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px;">
+                            <div class="help-card" style="background: rgba(25, 25, 45, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 16px; padding: 28px; text-align: center; border: 1px solid var(--glass-border); box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1); transition: all 0.3s ease;">
+                                <img src="https://i.postimg.cc/2yvnzVJV/failed-to-load-onlinefix64-dll-1.png" alt="Erreur DLL manquante" style="width: 100%; height: auto; margin-bottom: 24px; object-fit: cover; border-radius: 12px; border: 2px solid var(--glass-border);">
+                                <p class="help-card-text" style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; margin-bottom: 24px;">
+                                    Si un fichier est manquant, que ce soit un .dll ou un autre fichier (généralement un .dll), 
+                                    alors il vous faudra restaurer ce fichier et l'autoriser sur votre appareil depuis votre antivirus.
+                                </p>
+                                <a href="dll-error.html" class="btn btn-primary" style="padding: 14px 28px; display: inline-block;">Voir le guide détaillé</a>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .help-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .sidebar-link:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.3);
+            color: var(--text-light);
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .help-layout {
+                flex-direction: column;
+            }
+            .help-sidebar {
+                width: 100%;
+                position: static;
+            }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            const sections = document.querySelectorAll('.help-section-content');
+
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetSection = this.getAttribute('data-section');
+
+                    // Update active link
+                    sidebarLinks.forEach(l => {
+                        l.classList.remove('active');
+                        l.style.background = 'transparent';
+                        l.style.border = '1px solid transparent';
+                        l.style.color = 'var(--text-muted)';
+                        l.style.fontWeight = '500';
+                        l.style.boxShadow = 'none';
+                    });
+                    this.classList.add('active');
+                    this.style.background = 'linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(236, 72, 153, 0.15) 100%)';
+                    this.style.border = '1px solid rgba(99, 102, 241, 0.4)';
+                    this.style.color = 'var(--text-light)';
+                    this.style.fontWeight = '600';
+                    this.style.boxShadow = '0 4px 15px rgba(99, 102, 241, 0.2)';
+
+                    // Show/hide sections with animation
+                    sections.forEach(section => {
+                        section.style.display = 'none';
+                        section.style.animation = 'none';
+                    });
+                    const targetSectionEl = document.getElementById('section-' + targetSection);
+                    targetSectionEl.style.display = 'block';
+                    targetSectionEl.style.animation = 'fadeInUp 0.5s ease';
+                });
+            });
+        });
+    </script>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="footer-logo-text">✨ FreezyGames</span>
+                </div>
+                <p>&copy; 2024 FreezyGames. Tous droits réservés. 🌙</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="common.js"></script>
+    <script src="user-profile.js"></script>
+</body>
+</html>

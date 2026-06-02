@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreezyGames - Téléchargez vos jeux préférés</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <style id="auth-btn-style"></style>
+    <script>
+        // Hide auth button immediately if user is logged in to prevent navbar flash
+        (function() {
+            if (localStorage.getItem('user')) {
+                document.getElementById('auth-btn-style').textContent = '.auth-btn { display: none !important; }';
+            }
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Night Sky Background -->
+    <div class="night-sky">
+        <div class="stars"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <span class="logo-text">✨ FreezyGames</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link active">🌙 Accueil</a></li>
+                    <li><a href="games.html" class="nav-link">🎮 Jeux</a></li>
+                    <li><a href="aide.html" class="nav-link">❓ Aide</a></li>
+                    <li><a href="support.html" class="nav-link">📞 Support</a></li>
+                    <li><a href="auth.html" class="nav-link auth-btn">🔐 Connexion</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="accueil">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Bienvenue sur <span class="gradient-text">FreezyGames</span></h1>
+                <p class="hero-subtitle">Découvrez et téléchargez les meilleurs jeux gratuitement sous les étoiles</p>
+                <div class="hero-buttons">
+                    <a href="games.html" class="btn btn-primary">🚀 Voir les jeux</a>
+                    <a href="#apropos" class="btn btn-secondary">🌟 En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="apropos">
+        <div class="container">
+            <h2 class="section-title">À <span class="gradient-text">Propos</span></h2>
+            <div class="about-content">
+                <p>🌙 FreezyGames est votre plateforme de référence pour télécharger des jeux vidéo gratuitement. Nous proposons une large sélection de jeux dans différents genres pour satisfaire tous les joueurs.</p>
+                <p>🌟 Notre mission est de rendre le gaming accessible à tous en offrant des jeux de qualité, sécurisés et faciles à télécharger.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="footer-logo-text">✨ FreezyGames</span>
+                </div>
+                <p>&copy; 2024 FreezyGames. Tous droits réservés. 🌙</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="common.js"></script>
+    <script src="user-profile.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

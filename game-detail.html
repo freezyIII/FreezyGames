@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreezyGames - Détails du jeu</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <style id="auth-btn-style"></style>
+    <script>
+        // Hide auth button immediately if user is logged in to prevent navbar flash
+        (function() {
+            if (localStorage.getItem('user')) {
+                document.getElementById('auth-btn-style').textContent = '.auth-btn { display: none !important; }';
+            }
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Night Sky Background -->
+    <div class="night-sky">
+        <div class="stars"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <span class="logo-text">✨ FreezyGames</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">🌙 Accueil</a></li>
+                    <li><a href="games.html" class="nav-link">🎮 Jeux</a></li>
+                    <li><a href="aide.html" class="nav-link">❓ Aide</a></li>
+                    <li><a href="support.html" class="nav-link">📞 Support</a></li>
+                    <li><a href="auth.html" class="nav-link auth-btn">🔐 Connexion</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="game-detail-section" style="padding-top: 120px;">
+        <div class="container">
+            <div class="game-detail-container" id="gameDetailContainer">
+                <div class="loading">⏳ Chargement des détails du jeu...</div>
+            </div>
+            
+            <!-- Screenshots Section -->
+            <div class="screenshots-section" id="screenshotsSection" style="display: none;">
+                <h2 class="section-title">📸 Captures d'écran</h2>
+                <div class="screenshots-grid" id="screenshotsGrid"></div>
+            </div>
+            
+            <!-- System Requirements Section -->
+            <div class="requirements-section" id="requirementsSection" style="display: none;">
+                <h2 class="section-title">💻 Configuration requise</h2>
+                <div class="requirements-container">
+                    <div class="requirement-box">
+                        <h3>🖥️ Minimum</h3>
+                        <div id="minRequirements"></div>
+                    </div>
+                    <div class="requirement-box">
+                        <h3>⚡ Recommandée</h3>
+                        <div id="recRequirements"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="videoModal">
+        <div class="modal-content video-modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="video-container">
+                <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Image -->
+    <div id="fullscreenImage" class="fullscreen-image">
+        <button class="fullscreen-nav fullscreen-prev" id="prevImage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <img id="expandedImage" src="" alt="Screenshot">
+        <button class="fullscreen-nav fullscreen-next" id="nextImage">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="user-profile.js"></script>
+    <script src="game-detail.js"></script>
+</body>
+</html>

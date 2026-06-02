@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreezyGames - Mon Profil</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <style id="auth-btn-style"></style>
+    <script>
+        // Hide auth button immediately if user is logged in to prevent navbar flash
+        (function() {
+            if (localStorage.getItem('user')) {
+                document.getElementById('auth-btn-style').textContent = '.auth-btn { display: none !important; }';
+            }
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Night Sky Background -->
+    <div class="night-sky">
+        <div class="stars"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <span class="logo-text">✨ FreezyGames</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">🌙 Accueil</a></li>
+                    <li><a href="games.html" class="nav-link">🎮 Jeux</a></li>
+                    <li><a href="aide.html" class="nav-link">❓ Aide</a></li>
+                    <li><a href="support.html" class="nav-link">📞 Support</a></li>
+                    <li><a href="auth.html" class="nav-link auth-btn">🔐 Connexion</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-header-panel">
+                <div>
+                    <h2 class="section-title">Mon <span class="gradient-text">profil</span></h2>
+                </div>
+            </div>
+
+            <div id="loginRequired" class="login-required-card" style="display: none;">
+                <div class="login-required-inner">
+                    <div class="login-required-icon">🔐</div>
+                    <h3>Connexion requise</h3>
+                    <p>Vous devez être connecté pour accéder à votre profil.</p>
+                    <a href="auth.html" class="btn btn-primary">Se connecter</a>
+                </div>
+            </div>
+
+            <div id="profileContent" class="profile-content" style="display: none;">
+                <div class="profile-layout">
+                    <article class="profile-card">
+                        <div class="profile-card-top">
+                            <div class="profile-avatar-large">
+                                <img id="profileAvatar" src="" alt="Avatar">
+                            </div>
+                            <div class="profile-card-title">
+                                <h3 id="profileName"></h3>
+                                <p id="profileEmail"></p>
+                                <button id="editProfileBtn" class="edit-profile-btn">✏️ Modifier le profil</button>
+                            </div>
+                        </div>
+
+                        <div class="profile-card-meta">
+                            <div class="meta-item">
+                                <span>📅</span>
+                                <div>
+                                    <small>Membre depuis</small>
+                                    <strong id="profileJoined"></strong>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span>🎮</span>
+                                <div>
+                                    <small>Statut</small>
+                                    <strong>Membre</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-value" id="statGames">0</div>
+                                <div class="stat-label">Jeux</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="statDownloads">0</div>
+                                <div class="stat-label">Téléchargements</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="statFavorites">0</div>
+                                <div class="stat-label">Favoris</div>
+                            </div>
+                        </div>
+
+                        <div class="profile-bio">
+                            Ton espace personnel pour suivre tes jeux préférés, ton activité et tes favoris sur FreezyGames.
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="edit-profile-modal">
+        <div class="edit-profile-overlay" id="modalOverlay"></div>
+        <div class="edit-profile-container">
+            <div class="edit-profile-header">
+                <div class="edit-profile-title-group">
+                    <span class="edit-profile-icon">✨</span>
+                    <h3 class="edit-profile-title">Modifier mon profil</h3>
+                </div>
+                <button class="edit-profile-close" id="modalClose">✕</button>
+            </div>
+            <div class="edit-profile-body">
+                <div class="edit-avatar-section">
+                    <div class="edit-avatar-wrapper">
+                        <div class="edit-avatar-preview">
+                            <img id="editAvatarPreview" src="" alt="Avatar">
+                        </div>
+                        <button class="edit-avatar-btn" id="avatarUploadBtn">
+                            Changer l'avatar
+                        </button>
+                        <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                        <p class="edit-avatar-hint">JPG, PNG, GIF (max 2MB)</p>
+                    </div>
+                </div>
+
+                <div class="edit-form-group">
+                    <label class="edit-form-label">
+                        <span class="edit-label-icon">👤</span>
+                        Nom d'affichage
+                    </label>
+                    <div class="edit-input-container">
+                        <input type="text" id="editDisplayName" placeholder="Votre nom d'affichage" maxlength="20">
+                        <span class="char-counter"><span id="charCount">0</span>/20</span>
+                    </div>
+                </div>
+
+                <div class="edit-form-group">
+                    <label class="edit-form-label">
+                        <span class="edit-label-icon">📧</span>
+                        Email
+                    </label>
+                    <div class="edit-input-container">
+                        <input type="email" id="editEmail" placeholder="votre@email.com" disabled>
+                    </div>
+                </div>
+
+                <div class="edit-profile-actions">
+                    <button class="edit-btn-cancel" id="cancelBtn">Annuler</button>
+                    <button class="edit-btn-save" id="saveBtn">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="footer-logo-text">✨ FreezyGames</span>
+                </div>
+                <p>&copy; 2024 FreezyGames. Tous droits réservés. 🌙</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="common.js"></script>
+    <script src="user-profile.js"></script>
+    <script src="profile.js?v=2"></script>
+</body>
+</html>

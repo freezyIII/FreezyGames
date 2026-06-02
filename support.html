@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreezyGames - Support</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <style id="auth-btn-style"></style>
+    <script>
+        // Hide auth button immediately if user is logged in to prevent navbar flash
+        (function() {
+            if (localStorage.getItem('user')) {
+                document.getElementById('auth-btn-style').textContent = '.auth-btn { display: none !important; }';
+            }
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Night Sky Background -->
+    <div class="night-sky">
+        <div class="stars"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <a href="index.html" class="logo-text">✨ FreezyGames</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">🌙 Accueil</a></li>
+                    <li><a href="games.html" class="nav-link">🎮 Jeux</a></li>
+                    <li><a href="aide.html" class="nav-link">❓ Aide</a></li>
+                    <li><a href="support.html" class="nav-link active">📞 Support</a></li>
+                    <li><a href="auth.html" class="nav-link auth-btn">🔐 Connexion</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="support-section" style="padding: 120px 0 80px;">
+        <div class="container">
+            <h2 class="section-title">Centre de <span class="gradient-text">Support</span></h2>
+            
+            <div class="support-layout" style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
+                <!-- Contact Form -->
+                <div class="support-form-container" style="flex: 1; min-width: 350px; background: rgba(25, 25, 45, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 20px; padding: 40px; border: 1px solid var(--glass-border); box-shadow: 0 8px 40px rgba(99, 102, 241, 0.15);">
+                    <h3 style="font-size: 1.5rem; font-weight: 700; color: var(--text-light); margin-bottom: 24px;">📧 Contactez-nous</h3>
+                    
+                    <div id="loginRequired" style="display: none; text-align: center; padding: 40px;">
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">🔐 Vous devez être connecté pour envoyer un message de support.</p>
+                        <a href="auth.html" class="btn btn-primary" style="padding: 14px 28px; display: inline-block;">Se connecter</a>
+                    </div>
+                    
+                    <form id="supportForm" style="display: flex; flex-direction: column; gap: 20px;">
+                        <div>
+                            <label style="display: block; color: var(--text-light); font-weight: 600; margin-bottom: 8px; font-size: 0.9rem;">Sujet</label>
+                            <select id="supportSubject" required style="width: 100%; padding: 14px 18px; background: rgba(17, 24, 39, 0.9); border: 2px solid rgba(99, 102, 241, 0.2); border-radius: 12px; color: var(--text-light); font-size: 1rem; outline: none; transition: all 0.3s ease; cursor: pointer;">
+                                <option value="">Sélectionnez un sujet</option>
+                                <option value="probleme_telechargement">Problème de téléchargement</option>
+                                <option value="jeu_ne_fonctionne_pas">Jeu ne fonctionne pas</option>
+                                <option value="compte">Problème de compte</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; color: var(--text-light); font-weight: 600; margin-bottom: 8px; font-size: 0.9rem;">Message</label>
+                            <textarea id="supportMessage" required rows="6" placeholder="Décrivez votre problème en détail..." style="width: 100%; padding: 14px 18px; background: rgba(17, 24, 39, 0.9); border: 2px solid rgba(99, 102, 241, 0.2); border-radius: 12px; color: var(--text-light); font-size: 1rem; outline: none; transition: all 0.3s ease; resize: vertical; font-family: inherit;"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="padding: 16px 32px; font-size: 1rem;">
+                            📨 Envoyer le message
+                        </button>
+                    </form>
+                    
+                    <div id="formStatus" style="margin-top: 20px; padding: 16px; border-radius: 12px; display: none; text-align: center; font-weight: 600;"></div>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="support-info" style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 24px;">
+                    <div class="info-card" style="background: rgba(25, 25, 45, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 16px; padding: 28px; border: 1px solid var(--glass-border); box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1);">
+                        <h4 style="font-size: 1.2rem; font-weight: 700; color: var(--text-light); margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                            <span>⏱️</span>
+                            <span>Temps de réponse</span>
+                        </h4>
+                        <p style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+                            Nous répondons généralement aux demandes dans un délai de 24 à 48 heures ouvrées.
+                        </p>
+                    </div>
+                    
+                    <div class="info-card" style="background: rgba(25, 25, 45, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 16px; padding: 28px; border: 1px solid var(--glass-border); box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1);">
+                        <h4 style="font-size: 1.2rem; font-weight: 700; color: var(--text-light); margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                            <span>📋</span>
+                            <span>Avant de contacter</span>
+                        </h4>
+                        <ul style="color: var(--text-muted); line-height: 1.8; font-size: 0.95rem; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Consultez notre page d'aide</li>
+                            <li style="margin-bottom: 8px;">Vérifiez les erreurs DLL courantes</li>
+                            <li style="margin-bottom: 8px;">Assurez-vous d'avoir les logiciels requis</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="footer-logo-text">✨ FreezyGames</span>
+                </div>
+                <p>&copy; 2024 FreezyGames. Tous droits réservés. 🌙</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="common.js"></script>
+    <script src="user-profile.js"></script>
+    <script>
+        // Check if user is logged in
+        function checkUserLogin() {
+            const userData = localStorage.getItem('user');
+            const loginRequired = document.getElementById('loginRequired');
+            const supportForm = document.getElementById('supportForm');
+            
+            if (userData) {
+                // User is logged in - show form
+                loginRequired.style.display = 'none';
+                supportForm.style.display = 'flex';
+            } else {
+                // User is not logged in - show login required message
+                loginRequired.style.display = 'block';
+                supportForm.style.display = 'none';
+            }
+        }
+        
+        // Check login on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            checkUserLogin();
+
+            // Setup Intersection Observer for animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe support elements
+            document.querySelectorAll('.support-form-container, .info-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+        
+        document.getElementById('supportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userData = localStorage.getItem('user');
+            const email = userData ? JSON.parse(userData).email : null;
+            const subject = document.getElementById('supportSubject').value;
+            const message = document.getElementById('supportMessage').value;
+            const formStatus = document.getElementById('formStatus');
+            
+            // Simulate form submission
+            formStatus.style.display = 'block';
+            formStatus.style.background = 'rgba(16, 185, 129, 0.1)';
+            formStatus.style.color = '#34d399';
+            formStatus.style.border = '1px solid rgba(16, 185, 129, 0.2)';
+            formStatus.textContent = '✅ Message envoyé avec succès ! Nous vous répondrons bientôt.';
+            
+            // Reset form
+            this.reset();
+            
+            // Hide status after 5 seconds
+            setTimeout(() => {
+                formStatus.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

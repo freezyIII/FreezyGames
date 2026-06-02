@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreezyGames - Comment restaurer un fichier manquant</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <style id="auth-btn-style"></style>
+    <script>
+        // Hide auth button immediately if user is logged in to prevent navbar flash
+        (function() {
+            if (localStorage.getItem('user')) {
+                document.getElementById('auth-btn-style').textContent = '.auth-btn { display: none !important; }';
+            }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Night Sky Background -->
+    <div class="night-sky">
+        <div class="stars"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <span class="logo-text">✨ FreezyGames</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">🌙 Accueil</a></li>
+                    <li><a href="games.html" class="nav-link">🎮 Jeux</a></li>
+                    <li><a href="aide.html" class="nav-link active">❓ Aide</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="help-section" style="padding: 120px 0 80px;">
+        <div class="container">
+            <div class="help-layout" style="display: flex; gap: 40px; align-items: flex-start;">
+                <!-- Sidebar Navigation -->
+                <aside class="help-sidebar" style="width: 300px; flex-shrink: 0; position: sticky; top: 100px;">
+                    <nav class="sidebar-nav" style="background: rgba(25, 25, 45, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 16px; padding: 24px; border: 1px solid var(--glass-border); box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1);">
+                        <h3 style="color: var(--text-light); font-size: 1.3rem; margin-bottom: 24px; font-weight: 700; display: flex; align-items: center; gap: 10px;">
+                            <span>📚</span>
+                            <span>Centre d'aide</span>
+                        </h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 12px;">
+                                <a href="aide.html" class="sidebar-link" style="display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px; color: var(--text-muted); text-decoration: none; transition: all 0.3s ease; border: 1px solid transparent; font-weight: 500;">
+                                    <span style="font-size: 1.2rem;">📦</span>
+                                    <span>Logiciels Recommandés</span>
+                                </a>
+                            </li>
+                            <li style="margin-bottom: 12px;">
+                                <a href="aide.html" class="sidebar-link" style="display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px; color: var(--text-muted); text-decoration: none; transition: all 0.3s ease; border: 1px solid transparent; font-weight: 500;">
+                                    <span style="font-size: 1.2rem;">⚠️</span>
+                                    <span>Messages d'Erreur</span>
+                                </a>
+                                <ul style="list-style: none; padding: 0; margin-left: 44px; margin-top: 8px;">
+                                    <li style="margin-bottom: 8px;">
+                                        <a href="#" class="sidebar-link active" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; color: var(--text-light); text-decoration: none; transition: all 0.3s ease; background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(236, 72, 153, 0.15) 100%); border: 1px solid rgba(99, 102, 241, 0.4); font-weight: 600; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2); font-size: 0.95rem;">
+                                            <span style="font-size: 1rem;">🔧</span>
+                                            <span>Restaurer un fichier</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="help-content-area" style="flex: 1; min-width: 0;">
+                    <div class="help-section-content" style="animation: fadeInUp 0.5s ease;">
+                        <div style="margin-bottom: 40px;">
+                            <h2 class="section-title">Comment <span class="gradient-text">restaurer un fichier manquant</span></h2>
+                        </div>
+                        
+                        <div class="guide-content">
+                            <div class="help-card" style="background: rgba(25, 25, 45, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 16px; padding: 32px; border: 1px solid var(--glass-border); box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1); margin-bottom: 30px;">
+                                <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.1rem; margin-bottom: 16px;">
+                                    Ouvrez votre antivirus, celui de base c'est Windows Defender appelé "Sécurité Windows".
+                                </p>
+                                <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.1rem; margin-bottom: 24px;">
+                                    (ou votre antivirus actuelle : Avast Antivirus, Norton, McAfee, etc.) Selon votre antivirus, je vous recommande d'aller voir sur internet pour trouver les instructions spécifiques.
+                                </p>
+                                <img src="https://i.postimg.cc/cH8NLSc9/Capture-d-ecran-2026-05-31-002556.png" alt="Sécurité Windows" style="width: 50%; height: auto; border-radius: 12px; border: 2px solid var(--glass-border); cursor: pointer;" onclick="openImageModal(this.src)">
+                            </div>
+
+                            <div class="help-card" style="background: rgba(25, 25, 45, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 16px; padding: 32px; border: 1px solid var(--glass-border); box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1); margin-bottom: 30px;">
+                                <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.1rem; margin-bottom: 16px;">
+                                    Aller dans la catégorie "Historique de protection".
+                                </p>
+                                <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.1rem; margin-bottom: 16px;">
+                                    Vous verrez votre fichier le plus récent en haut, cliquez dessus et regardez si le chemin d'accès est bien celui de votre jeu. Dans mon cas "file: C:\Users\.....\Downloads\Forza Horizon 6\ForzaHorizon6\OnlineFix64.dll" est bien le dll de mon jeu.
+                                </p>
+                                <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.1rem; margin-bottom: 24px;">
+                                    Une fois trouvé, cliquez ensuite sur "Actions" puis faites "Autoriser sur l'appareil".
+                                </p>
+                                <img src="https://i.postimg.cc/8cKdKq2S/Capture-d-ecran-2026-05-31-003155.png" alt="Historique de protection" style="width: 50%; height: auto; border-radius: 12px; border: 2px solid var(--glass-border); cursor: pointer;" onclick="openImageModal(this.src)">
+                            </div>
+
+                            <div class="help-card" style="background: rgba(25, 25, 45, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 16px; padding: 32px; border: 1px solid var(--glass-border); box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1);">
+                                <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.1rem;">
+                                    Lancez désormais à nouveau votre jeu et cela fonctionnera.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal -->
+    <div id="imageModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 9999; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <span onclick="closeImageModal()" style="position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; cursor: pointer; z-index: 10000;">&times;</span>
+        <img id="modalImage" src="" alt="Image agrandie" style="max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 12px; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);">
+    </div>
+
+    <style>
+        .help-card:hover {
+            transform: none !important;
+            border-color: var(--glass-border) !important;
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1) !important;
+        }
+
+        .help-card:hover::before {
+            opacity: 0 !important;
+        }
+
+        .sidebar-link:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.3);
+            color: var(--text-light);
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .help-layout {
+                flex-direction: column;
+            }
+            .help-sidebar {
+                width: 100%;
+                position: static;
+            }
+        }
+    </style>
+
+    <script>
+        function openImageModal(src) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            modalImage.src = src;
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.style.opacity = '1';
+            }, 10);
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+
+        // Close modal when clicking outside the image
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeImageModal();
+            }
+        });
+    </script>
+    <script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreezyGames - Nos Jeux</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <style id="auth-btn-style"></style>
+    <script>
+        // Hide auth button immediately if user is logged in to prevent navbar flash
+        (function() {
+            if (localStorage.getItem('user')) {
+                document.getElementById('auth-btn-style').textContent = '.auth-btn { display: none !important; }';
+            }
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Night Sky Background -->
+    <div class="night-sky">
+        <div class="stars"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <span class="logo-text">✨ FreezyGames</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">🌙 Accueil</a></li>
+                    <li><a href="games.html" class="nav-link active">🎮 Jeux</a></li>
+                    <li><a href="aide.html" class="nav-link">❓ Aide</a></li>
+                    <li><a href="support.html" class="nav-link">📞 Support</a></li>
+                    <li><a href="auth.html" class="nav-link auth-btn">🔐 Connexion</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="games-section" style="padding-top: 120px;">
+        <div class="container">
+            <h2 class="section-title">Nos <span class="gradient-text">Jeux</span></h2>
+            
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Rechercher un jeu..." autocomplete="off">
+                        <button class="search-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="filter-dropdown">
+                        <select id="filterSelect" class="filter-select">
+                            <option value="all">✨ Tous les jeux</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <div class="games-grid" id="gamesGrid">
+                <div class="loading">⏳ Chargement des jeux...</div>
+            </div>
+
+            <div class="pagination" id="pagination">
+                <button class="pagination-btn" id="prevBtn" disabled>← Précédent</button>
+                <div class="pagination-numbers" id="paginationNumbers"></div>
+                <button class="pagination-btn" id="nextBtn" disabled>Suivant →</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <img id="modalImage" src="" alt="" class="modal-image">
+                    <div class="modal-header-content">
+                        <h3 id="modalTitle">Télécharger le jeu</h3>
+                        <div class="modal-meta">
+                            <span id="modalReleaseDate"></span>
+                            <span id="modalDeveloper"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-tags" id="modalTags"></div>
+                <p id="modalDescription"></p>
+                <div class="modal-download-links">
+                    <h4>Liens de téléchargement</h4>
+                    <div class="download-links-container" id="downloadLinksContainer">
+                        <!-- Links will be generated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="user-profile.js"></script>
+    <script src="games.js"></script>
+</body>
+</html>
